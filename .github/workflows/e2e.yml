@@ -79,6 +79,6 @@ jobs:
           brew upgrade chinmaymjog/homebrew-shield/shield
           shield install
           shield uninstall
-          ! git config --global core.hooksPath
+          test -z "$(git config --global core.hooksPath)"
           brew uninstall chinmaymjog/homebrew-shield/shield
-          ! command -v shield
+          test ! -e "$(brew --prefix)/bin/shield"
