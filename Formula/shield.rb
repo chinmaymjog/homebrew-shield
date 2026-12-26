@@ -5,21 +5,21 @@
 class Shield < Formula
   desc "Local git pre-commit secret scanning (gitleaks + trufflehog), installed once per machine."
   homepage "https://github.com/chinmaymjog/shield-go"
-  version "0.3.0"
+  version "0.3.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.0/shield_0.3.0_darwin_amd64.tar.gz"
-      sha256 "62150d28561b4f6113ebdbff396e504d17cddf1419e7cebb429b6cb060bea58c"
+      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.1/shield_0.3.1_darwin_amd64.tar.gz"
+      sha256 "f399762832d2ee926f7d084b4ef63359fedc2dfb4a6ad896be327e125f5f9363"
 
       define_method(:install) do
         bin.install "shield"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.0/shield_0.3.0_darwin_arm64.tar.gz"
-      sha256 "cc7d7668baaa389fcbdf0696312d0ef02a555e26854d81a408be072bab746e01"
+      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.1/shield_0.3.1_darwin_arm64.tar.gz"
+      sha256 "f70568fb20d17a1d105cee0a4861019668b66b387eaca3d510c86bc943437eb5"
 
       define_method(:install) do
         bin.install "shield"
@@ -29,15 +29,15 @@ class Shield < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.0/shield_0.3.0_linux_amd64.tar.gz"
-      sha256 "434c61478dff2d87330eb17922b5e460da54c109a874eaa850bf8d70466e922e"
+      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.1/shield_0.3.1_linux_amd64.tar.gz"
+      sha256 "0e1778b9f1e04a01681683cde6b2875466816ea29fff3540ecbf1ff942c1d93a"
       define_method(:install) do
         bin.install "shield"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.0/shield_0.3.0_linux_arm64.tar.gz"
-      sha256 "cf4be145f0300b20f939884987785484ef90435bde4574b5bcfebce87fb6cfd9"
+      url "https://github.com/chinmaymjog/shield-go/releases/download/v0.3.1/shield_0.3.1_linux_arm64.tar.gz"
+      sha256 "fc0f6d42beed2a236f17ba1d70d4ff6fd1207b8edc68ebd5e53f51e76e35cfff"
       define_method(:install) do
         bin.install "shield"
       end
@@ -45,7 +45,7 @@ class Shield < Formula
   end
 
   def caveats
-    <<~EOS
+    <<~'EOS'
       Run `shield install` to activate the pre-commit hook (sets git's
       global core.hooksPath — covers every repo on this machine).
       Run `shield uninstall` before `brew uninstall` to reverse it.
