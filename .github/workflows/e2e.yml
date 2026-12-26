@@ -1,9 +1,9 @@
 name: End-to-end
 
 # Installs the formula from this checkout as a real tap on clean macOS and
-# Linux runners (the runner is the disposable environment), then runs the
-# installed binary. Catches a broken formula, a wrong checksum or a missing
-# release asset. Also runs weekly because the release assets live in another
+# Linux runners (the runner is the disposable environment), then blocks a real
+# commit with the installed binary. Catches a broken formula, a wrong checksum,
+# a missing release asset or a release that no longer blocks. Also runs weekly because the release assets live in another
 # repo. No secrets. Not a required check: path-filtered on PRs.
 #
 # The formula is rewritten by goreleaser with direct pushes to main, so PR runs
@@ -12,6 +12,7 @@ on:
   pull_request:
     paths:
       - Formula/**
+      - README.md
       - .github/workflows/e2e.yml
   schedule:
     - cron: "23 5 * * 1"
@@ -56,11 +57,28 @@ jobs:
           command -v shield
       - name: brew test
         run: brew test chinmaymjog/homebrew-shield/shield
-      - name: Hook install and uninstall (isolated)
+      - name: Block a real commit, upgrade and uninstall
         run: |
           export HOME="$RUNNER_TEMP/home" SOURCEGUARD_SHIELD_HOME="$RUNNER_TEMP/home/.sourceguard-shield"
+          unset XDG_CONFIG_HOME
           mkdir -p "$HOME"
+          git config --global user.name e2e
+          git config --global user.email e2e@example.invalid
           shield install
-          test -n "$(git config --global core.hooksPath)"
+          git init -q "$RUNNER_TEMP/repo"
+          cd "$RUNNER_TEMP/repo"
+          echo hello > a.txt
+          git add a.txt
+          git commit -q -m "clean commit"
+          printf 'GITHUB_TOKEN=ghp_%s\n' "$(openssl rand -hex 18)" > config.env
+          git add config.env
+          if git commit -q -m "should be blocked" > out.txt 2>&1; then
+            echo "commit with a credential was allowed"; cat out.txt; exit 1
+          fi
+          grep -q "potential secret" out.txt || { cat out.txt; exit 1; }
+          brew upgrade chinmaymjog/homebrew-shield/shield
+          shield install
           shield uninstall
-          ! git config --global core.hooksPath
+          test -z "$(git config --global core.hooksPath)"
+          brew uninstall chinmaymjog/homebrew-shield/shield
+          test ! -e "$(brew --prefix)/bin/shield"

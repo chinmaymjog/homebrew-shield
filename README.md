@@ -11,24 +11,55 @@ repo. Don't hand-edit it — changes will be overwritten on the next release.
 
 ## Install
 
+Needs macOS or Linux (`amd64`/`arm64`), `git` and [Homebrew](https://brew.sh).
+
 ```sh
 brew tap chinmaymjog/homebrew-shield
-brew trust chinmaymjog/homebrew-shield  # one-time, newer Homebrew versions require this for new taps
+brew trust chinmaymjog/homebrew-shield
 brew install chinmaymjog/homebrew-shield/shield
-shield install   # activates the pre-commit hook — see shield-go's README
+shield install
 ```
 
-## Upgrade / uninstall
+`brew trust` is required once by newer Homebrew versions; skip it if yours says
+it is an unknown command. `shield install` sets git's global `core.hooksPath`,
+replacing any value you already had. The first commit afterwards downloads
+gitleaks and trufflehog.
+
+To check it works, follow
+[Check that it works](https://github.com/chinmaymjog/shield-go#check-that-it-works).
+
+## Upgrade
+
+Use the full name: plain `shield` also names an unrelated cask.
 
 ```sh
-brew upgrade shield
+brew update
+brew upgrade chinmaymjog/homebrew-shield/shield
+shield install
 ```
+
+## Uninstall
+
+Run `shield uninstall` first, while `shield` is still installed. If you skipped
+it and every commit now fails, run
+`git config --global --unset core.hooksPath && rm -rf ~/.sourceguard-shield`.
 
 ```sh
-shield uninstall   # run this first, while `shield` is still on PATH
-brew uninstall shield
+shield uninstall
+brew uninstall chinmaymjog/homebrew-shield/shield
+brew untap chinmaymjog/homebrew-shield
 ```
 
-See [shield-go](https://github.com/chinmaymjog/shield-go) for what
-`install`/`uninstall` actually do, how scanning works, and how to fork this
-for your own org.
+## More
+
+[shield-go](https://github.com/chinmaymjog/shield-go) covers configuration,
+false positives, [troubleshooting](https://github.com/chinmaymjog/shield-go#troubleshooting)
+and what shield does not catch.
+
+## What CI tests
+
+[The end-to-end workflow](.github/workflows/e2e.yml) installs the formula on
+disposable macOS and Ubuntu runners, blocks a real commit, upgrades and
+uninstalls. The credential it commits is a random fake, so only gitleaks is
+exercised, not trufflehog's live verification. It taps the checkout rather than
+GitHub, and the upgrade step has no newer version to move to.
