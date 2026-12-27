@@ -47,24 +47,24 @@ jobs:
         run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
       - name: Tap this checkout
         run: |
-          brew tap chinmaymjog/homebrew-shield "$GITHUB_WORKSPACE"
-          brew trust chinmaymjog/homebrew-shield || true
+          brew tap chinmaymjog/tap "$GITHUB_WORKSPACE"
+          brew trust chinmaymjog/tap || true
       - name: Install
-        run: brew install chinmaymjog/homebrew-shield/shield
+        run: brew install chinmaymjog/tap/sievehook
       - name: Run installed binary
         run: |
-          shield version
-          command -v shield
+          sievehook version
+          command -v sievehook
       - name: brew test
-        run: brew test chinmaymjog/homebrew-shield/shield
+        run: brew test chinmaymjog/tap/sievehook
       - name: Block a real commit, upgrade and uninstall
         run: |
-          export HOME="$RUNNER_TEMP/home" SOURCEGUARD_SHIELD_HOME="$RUNNER_TEMP/home/.sourceguard-shield"
+          export HOME="$RUNNER_TEMP/home" SIEVEHOOK_HOME="$RUNNER_TEMP/home/.sievehook"
           unset XDG_CONFIG_HOME
           mkdir -p "$HOME"
           git config --global user.name e2e
           git config --global user.email e2e@example.invalid
-          shield install
+          sievehook install
           git init -q "$RUNNER_TEMP/repo"
           cd "$RUNNER_TEMP/repo"
           echo hello > a.txt
@@ -76,9 +76,9 @@ jobs:
             echo "commit with a credential was allowed"; cat out.txt; exit 1
           fi
           grep -q "potential secret" out.txt || { cat out.txt; exit 1; }
-          brew upgrade chinmaymjog/homebrew-shield/shield
-          shield install
-          shield uninstall
+          brew upgrade chinmaymjog/tap/sievehook
+          sievehook install
+          sievehook uninstall
           test -z "$(git config --global core.hooksPath)"
-          brew uninstall chinmaymjog/homebrew-shield/shield
-          test ! -e "$(brew --prefix)/bin/shield"
+          brew uninstall chinmaymjog/tap/sievehook
+          test ! -e "$(brew --prefix)/bin/sievehook"

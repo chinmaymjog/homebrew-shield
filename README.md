@@ -1,60 +1,61 @@
-# homebrew-shield
+# homebrew-tap
 
-Homebrew tap for [shield](https://github.com/chinmaymjog/shield-go), a git
+Homebrew tap for [sievehook](https://github.com/chinmaymjog/sievehook), a git
 pre-commit hook that scans staged changes for secrets (gitleaks +
 trufflehog) before they're committed.
 
-The `Formula/shield.rb` file in this repo is generated and pushed
+The `Formula/sievehook.rb` file in this repo is generated and pushed
 automatically by [goreleaser](https://goreleaser.com) whenever a new tag is
-released from the [shield-go](https://github.com/chinmaymjog/shield-go)
+released from the [sievehook](https://github.com/chinmaymjog/sievehook)
 repo. Don't hand-edit it — changes will be overwritten on the next release.
+
+The formula was called `shield` before v0.4.0. To switch, follow the
+[rename note](https://github.com/chinmaymjog/sievehook#readme).
 
 ## Install
 
 Needs macOS or Linux (`amd64`/`arm64`), `git` and [Homebrew](https://brew.sh).
 
 ```sh
-brew tap chinmaymjog/homebrew-shield
-brew trust chinmaymjog/homebrew-shield
-brew install chinmaymjog/homebrew-shield/shield
-shield install
+brew tap chinmaymjog/tap
+brew trust chinmaymjog/tap
+brew install chinmaymjog/tap/sievehook
+sievehook install
 ```
 
 `brew trust` is required once by newer Homebrew versions; skip it if yours says
-it is an unknown command. `shield install` sets git's global `core.hooksPath`,
+it is an unknown command. `sievehook install` sets git's global `core.hooksPath`,
 replacing any value you already had. The first commit afterwards downloads
 gitleaks and trufflehog.
 
 To check it works, follow
-[Check that it works](https://github.com/chinmaymjog/shield-go#check-that-it-works).
+[Check that it works](https://github.com/chinmaymjog/sievehook#check-that-it-works).
 
 ## Upgrade
 
-Use the full name: plain `shield` also names an unrelated cask.
-
 ```sh
 brew update
-brew upgrade chinmaymjog/homebrew-shield/shield
-shield install
+brew upgrade chinmaymjog/tap/sievehook
+sievehook install
 ```
 
 ## Uninstall
 
-Run `shield uninstall` first, while `shield` is still installed. If you skipped
+Run `sievehook uninstall` first, while `sievehook` is still installed. If you skipped
 it and every commit now fails, run
-`git config --global --unset core.hooksPath && rm -rf ~/.sourceguard-shield`.
+`git config --global --unset core.hooksPath && rm -rf ~/.sievehook`.
 
 ```sh
-shield uninstall
-brew uninstall chinmaymjog/homebrew-shield/shield
-brew untap chinmaymjog/homebrew-shield
+sievehook uninstall
+brew uninstall chinmaymjog/tap/sievehook
+brew untap chinmaymjog/tap
 ```
 
 ## More
 
-[shield-go](https://github.com/chinmaymjog/shield-go) covers configuration,
-false positives, [troubleshooting](https://github.com/chinmaymjog/shield-go#troubleshooting)
-and what shield does not catch.
+[sievehook](https://github.com/chinmaymjog/sievehook) covers configuration,
+false positives, [troubleshooting](https://github.com/chinmaymjog/sievehook#troubleshooting)
+and what sievehook does not catch.
 
 ## What CI tests
 
