@@ -5,21 +5,21 @@
 class Sievehook < Formula
   desc "Local git pre-commit secret scanning (gitleaks + trufflehog), installed once per machine."
   homepage "https://github.com/chinmaymjog/sievehook"
-  version "0.5.0"
+  version "0.5.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.0/sievehook_0.5.0_darwin_amd64.tar.gz"
-      sha256 "a1ec1efed64c90ee53b65a35e01ffaf227ebdc8579873c2d51362811a64d29e5"
+      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.1/sievehook_0.5.1_darwin_amd64.tar.gz"
+      sha256 "7de59cb97e13406e33956f386403028b1bf784d5755ef143fb1cf861b3d335aa"
 
       define_method(:install) do
         bin.install "sievehook"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.0/sievehook_0.5.0_darwin_arm64.tar.gz"
-      sha256 "cdf7b1ed756b0c4344f26a23c30f8d757b5cf77ca181afeaff7f93f1611efd2a"
+      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.1/sievehook_0.5.1_darwin_arm64.tar.gz"
+      sha256 "26bc9cf34c70dfac65c78b5407946222926b76ae092888805f20433a8f610703"
 
       define_method(:install) do
         bin.install "sievehook"
@@ -29,15 +29,15 @@ class Sievehook < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.0/sievehook_0.5.0_linux_amd64.tar.gz"
-      sha256 "e4c4b333c9e9dfe6db85e95a80b727dcbc93f6f99b0eea114b256b91c1bb5291"
+      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.1/sievehook_0.5.1_linux_amd64.tar.gz"
+      sha256 "3005e3a63a8520f29cb4b6b9fa1f47320f8fd2178ea038e1ab45fa560048663f"
       define_method(:install) do
         bin.install "sievehook"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.0/sievehook_0.5.0_linux_arm64.tar.gz"
-      sha256 "f619549bb9b79582b6e6bfc1ff9cdfbad42a8c2587336825127f845c6abfa676"
+      url "https://github.com/chinmaymjog/sievehook/releases/download/v0.5.1/sievehook_0.5.1_linux_arm64.tar.gz"
+      sha256 "bbd7469e1b975cd86bff99f5e7cbaf1b3d97df5c9f899da60f6073dde27f926e"
       define_method(:install) do
         bin.install "sievehook"
       end
