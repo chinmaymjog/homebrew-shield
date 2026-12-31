@@ -9,9 +9,6 @@ automatically by [goreleaser](https://goreleaser.com) whenever a new tag is
 released from the [sievehook](https://github.com/chinmaymjog/sievehook)
 repo. Don't hand-edit it — changes will be overwritten on the next release.
 
-The formula was called `shield` before v0.4.0. To switch, follow the
-[rename note](https://github.com/chinmaymjog/sievehook#readme).
-
 ## Install
 
 Needs macOS or Linux (`amd64`/`arm64`), `git` and [Homebrew](https://brew.sh).
